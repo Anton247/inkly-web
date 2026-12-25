@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="/inkly-web/">
+  <meta charset="UTF-8">
+  <meta name="description" content="Заполнение и подпись документов">
+  <meta name="theme-color" content="#0050EF">
+  <!-- The trial copy is not for search engines. -->
+  <meta name="robots" content="noindex">
+
+  <!-- On the iPhone's home screen it opens as an app: its own window, name and icon. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Подпишу">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Подпишу</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #0050EF; }
+    #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #loading img { width: 128px; height: 128px; animation: wait 1.6s ease-in-out infinite alternate; }
+    @keyframes wait { to { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { #loading img { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="loading"><img src="icons/Icon-192.png" alt=""></div>
+  <script>
+    addEventListener('flutter-first-frame', async () => {
+      document.getElementById('loading')?.remove();
+      if (!('serviceWorker' in navigator)) return;
+      // Only now: what the first screen needs doesn't share the line with anything.
+      await navigator.serviceWorker.register('sw.js');
+      (await navigator.serviceWorker.ready).active.postMessage('rest');
+    }, {once: true});
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
