@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Подпишу</title>
+  <!-- Yandex Metrica, in a hidden frame of its own: nothing of the app's page (documents, text fields, file names) is within its
+       reach. The app opens this only once the user agreed (lib/platform_web.dart), and sends the names of actions. -->
+  <script>
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    window.ym = function () { (ym.a = ym.a || []).push(arguments); };
+    ym.l = Date.now();
+    ym(id, 'init', {
+      webvisor: false, clickmap: false, trackLinks: false, accurateTrackBounce: true,
+      url: parent.location.origin + parent.location.pathname, referrer: parent.document.referrer,
+    });
+    addEventListener('message', (e) => {
+      if (e.source === parent && e.origin === location.origin) ym(id, 'reachGoal', e.data.goal, e.data.params);
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js';
+    document.head.append(tag);
+  </script>
+</head>
+<body></body>
+</html>
