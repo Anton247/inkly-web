@@ -43553,7 +43553,7 @@ o=0
 for(;o<r.length;r.length===p||(0,A.E)(r),++o){n=r[o]
 if(B.d.de(n,"_ym"))s.removeItem(n)}m=e.window.location.hostname
 for(r=J.bmj(e.document.cookie,"; "),p=r.length,l="; domain="+m,k="; domain=."+m,o=0;o<r.length;r.length===p||(0,A.E)(r),++o){j=B.b.gae(r[o].split("="))
-if(!B.d.de(j,"_ym"))continue
+if(!B.d.de(j,"_ym")&&j!=="mdd")continue
 for(i=["",l,k],h=j+"=; max-age=0; path=/",g=0;g<3;++g){f=i[g]
 e.document.cookie=h+f}}},
 aoO(a){var s=0,r=A.o(t.y),q
